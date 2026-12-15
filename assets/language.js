@@ -581,7 +581,9 @@ const messages = {
     "Объёмная рамка видео"
   ]
 };
-const picker = document.querySelector('.locale select');
+const picker = document.querySelector('.locale');
+const list = document.getElementById('language-list');
+const choices = [...list.querySelectorAll('button')];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
 const labels = [];
 while (walker.nextNode()) {
@@ -592,8 +594,8 @@ function apply(language) {
   const copy = messages[language];
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  picker.value = language;
-  picker.previousElementSibling.textContent = language.toUpperCase();
+  picker.textContent = language.toUpperCase();
+  for (const choice of choices) choice.setAttribute('aria-pressed', choice.value === language);
   for (const [node, key] of labels) node.data = copy[key];
   for (const element of document.querySelectorAll('[data-msg]')) {
     if (element.dataset.msg === '50') {
@@ -603,12 +605,41 @@ function apply(language) {
     element.setAttribute(element.matches('meta') ? 'content' : 'aria-label',
       copy[element.dataset.shape === 'video' ? 113 : element.dataset.msg]);
   }
+  picker.setAttribute('aria-label', copy[112] + ' · ' + choices.find(item => item.value === language).textContent);
 }
 let saved;
 try { saved = localStorage.getItem('arevchat.locale'); } catch {}
 apply(Object.hasOwn(messages, saved) ? saved : 'en');
-picker.addEventListener('change', () => {
-  apply(picker.value);
-  try { localStorage.setItem('arevchat.locale', picker.value); } catch {}
+function toggle(open) {
+  list.hidden = !open;
+  picker.setAttribute('aria-expanded', open);
+  if (open) document.querySelector('.mobile-menu').open = false;
+}
+picker.onclick = () => toggle(list.hidden);
+for (const choice of choices) {
+  choice.onclick = () => {
+    apply(choice.value);
+    toggle(false);
+    picker.focus();
+    try { localStorage.setItem('arevchat.locale', choice.value); } catch {}
+  };
+}
+const container = picker.parentElement;
+for (const event of ['click', 'focusin']) {
+  document.addEventListener(event, e => {
+    if (!container.contains(e.target)) toggle(false);
+  });
+}
+container.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    toggle(false);
+    picker.focus();
+  } else if (['ArrowDown','ArrowUp'].includes(e.key)) {
+    e.preventDefault();
+    toggle(true);
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    const index = e.target === picker ? (step > 0 ? -1 : 0) : choices.indexOf(e.target);
+    choices[(index + step + choices.length) % choices.length].focus();
+  }
 });
 })();

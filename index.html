@@ -6,9 +6,9 @@
 <meta name="description" data-msg="0" content="ArevChat — private chats, files and calls. Coming January 1, 2027.">
 <meta name="theme-color" content="#000000">
 <title>ArevChat</title>
-<link rel="stylesheet" href="assets/site.css?v=lang7">
+<link rel="stylesheet" href="assets/site.css?v=menu8">
 <script src="assets/menu.js" defer></script>
-<script src="assets/scene.js?v=lang7" defer></script>
+<script src="assets/scene.js?v=menu8" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/arev.svg">
 </head>
 <body class="promo" id="top">
@@ -17,8 +17,15 @@
 <nav class="wrap" data-msg="2" aria-label="Main navigation">
 <a class="brand" href="#top"><img class="mark" src="assets/arev.svg" alt="">ArevChat</a>
 <div class="navlinks"><a href="#apps"><!--msg:3-->Apps</a><a href="#features"><!--msg:4-->Features</a><a href="#faq"><!--msg:5-->FAQ</a><a href="#documents"><!--msg:6-->Documents</a></div>
-<label class="locale" dir="ltr"><span aria-hidden="true">EN</span><select aria-label="Language" data-msg="112">
-<option value="en" lang="en">English</option><option value="hy" lang="hy">Հայերեն</option><option value="el" lang="el">Ελληνικά</option><option value="ar" lang="ar">العربية</option><option value="ru" lang="ru">Русский</option></select></label>
+<div class="languages">
+<button type="button" class="locale" aria-expanded="false" aria-controls="language-list" aria-label="Language" data-msg="112" dir="ltr">EN</button>
+<div id="language-list" hidden>
+  <button type="button" lang="en" value="en">English</button>
+  <button type="button" lang="hy" value="hy">Հայերեն</button>
+  <button type="button" lang="el" value="el">Ελληνικά</button>
+  <button type="button" lang="ar" value="ar">العربية</button>
+  <button type="button" lang="ru" value="ru">Русский</button>
+</div></div>
 <details class="mobile-menu">
 <summary data-msg="7" aria-label="Menu"><span></span></summary>
 <div><a href="#apps"><!--msg:8-->Apps</a><a href="#features"><!--msg:9-->Features</a><a href="#faq"><!--msg:10-->FAQ</a><a href="#documents"><!--msg:11-->Documents</a></div>
@@ -172,5 +179,5 @@
 <p class="footer-end">© ArevChat</p>
 </div>
 </footer>
-<script src="assets/language.js?v=lang7"></script></body>
+<script src="assets/language.js?v=menu8"></script></body>
 </html>
