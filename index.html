@@ -8,6 +8,7 @@
 <title>ArevChat</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/menu.js" defer></script>
+<script src="assets/scene.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/arev.svg">
 </head>
 <body class="promo" id="top">
@@ -35,7 +36,15 @@
 </ul>
 <p class="launch-date">Презентация <time datetime="2027-01-01">1 января 2027</time></p>
 </div>
-<figure class="chat-preview" aria-label="Пример личной переписки в ArevChat">
+<div class="chat-stage">
+  <div class="chat-world">
+    <div class="chat-orbits" aria-hidden="true">
+      <span class="chat-orbit orbit-outer"></span>
+      <span class="chat-orbit orbit-inner"></span>
+      <span class="chat-orb"></span>
+    </div>
+    <div class="chat-device">
+      <figure class="chat-preview" aria-label="Пример личной переписки в ArevChat">
   <div class="preview-top"><span>ArevChat</span><span>Пример переписки</span></div>
   <div class="preview-head"><span class="preview-avatar" aria-hidden="true">М</span><div><strong>Мария</strong><small>Личный чат</small></div></div>
   <div class="preview-thread">
@@ -44,6 +53,9 @@
     <p class="preview-message preview-file"><span aria-hidden="true">→</span><span><strong>Планы на выходные.pdf</strong><small>Файл · 18:06</small></span></p>
   </div>
 </figure>
+    </div>
+  </div>
+</div>
 </div>
 </section>
 <section class="wrap editorial" id="features" aria-labelledby="features-title">

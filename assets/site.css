@@ -183,3 +183,63 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .feature-icon { flex: none }
   .download i { display: none }
 }
+
+/* The orbit and device sit on separate planes so their depth survives on touch screens. */
+.chat-stage {
+  --pitch: 5deg;
+  --yaw: -14deg;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 390px;
+  position: relative;
+  perspective: 1050px;
+}
+.chat-world {
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch)) rotateY(var(--yaw));
+  transition: transform 480ms cubic-bezier(.2,.7,.25,1);
+}
+.chat-stage.is-tracking .chat-world { transition-duration: 140ms }
+.chat-orbits { position: absolute; inset: -14% -4%; pointer-events: none; transform-style: preserve-3d }
+.chat-orbit {
+  position: absolute;
+  inset: 5% 0;
+  border: 1px solid #aa81ff65;
+  border-top-color: #e5ceffac;
+  border-bottom-color: #5e37a455;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #ab75fb21, inset 0 0 16px #ab75fb26;
+}
+.orbit-outer { transform: translateZ(-190px) rotateZ(-26deg) rotateX(47deg) }
+.orbit-inner { inset: 7% 3%; transform: translateZ(-185px) rotateZ(27deg) rotateY(44deg); opacity: .56 }
+.chat-orb {
+  position: absolute;
+  bottom: 1%;
+  right: 3%;
+  width: clamp(24px, 5vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateZ(52px);
+  background: radial-gradient(circle at 30% 23%, #f9d3ff, #ac76f1 26%, #503594 54%, #150c32 78%);
+  box-shadow: 0 8px 26px #0b032bcc, 0 0 20px #b279ff56;
+}
+.chat-device {
+  position: relative;
+  transform-style: preserve-3d;
+  width: min(91%, 455px);
+  margin: auto;
+}
+.chat-stage .chat-preview { width: 100%; transform: translateZ(6px); box-shadow: 4px 3px #33244a, 8px 6px #483568, 10px 8px #70558e, 13px 15px 25px #10071bb0 }
+@media (max-width: 740px) {
+  .chat-stage { --pitch: 4deg; --yaw: -9deg; min-height: 320px; max-width: 500px }
+  .chat-orbits { inset-inline: 1% }
+  .chat-orb { right: 6%; bottom: 8% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-world { transition: none }
+}
+
+.intro { overflow: clip }
