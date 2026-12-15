@@ -59,15 +59,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .intro h1 { font-size: clamp(48px,6vw,88px); letter-spacing: -.055em; line-height: 1 }
 .intro-lead { margin-top: 15px; font-size: clamp(22px,3vw,32px); font-weight: 720; line-height: 1.2; letter-spacing: -.035em }
 .intro-description { color: var(--muted); font-size: 18px; max-width: 46ch; margin-top: 13px }
-.downloads { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-top: 25px }
-.download { width: min(100%, 300px); border: 1px solid #39393d; border-radius: 14px; background: #101012 }
-.download summary, .mobile-menu summary { list-style: none; cursor: pointer }
-.download summary::-webkit-details-marker, .mobile-menu summary::-webkit-details-marker { display: none }
-.download summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 16px; color: var(--accent); font-weight: 700 }
-.download summary small { color: var(--muted); font-size: 13px; font-weight: 600 }
-.download summary:hover { background: #ffffff10 }
-.download summary:focus-visible, .mobile-menu summary:focus-visible, .questions summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-.download p { padding: 9px 12px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 25px 0 0; padding: 0; list-style: none }
+.download { display: flex; align-items: center; gap: 12px; width: min(100%, 238px); padding: 12px 14px; border: 1px solid #303037; border-radius: 10px; background: #101012 }
+.download span { flex: 1; font-weight: 650 }
+.download small, .download strong { color: var(--muted); font-size: 13px }
+.download small { margin-left: 3px }
+.mobile-menu summary { list-style: none; cursor: pointer }
+.mobile-menu summary::-webkit-details-marker { display: none }
+.mobile-menu summary:focus-visible, .questions summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 .launch-date { color: var(--muted); margin-top: 15px; font-size: 14px }
 .editorial { padding-block: clamp(45px,7vw,82px) }
 .section-title h2 { font-size: clamp(34px,5vw,52px); margin-bottom: 9px }
@@ -105,9 +104,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .feature-list li { padding-block: 24px; gap: 14px }
   .feature-list h3 { font-size: 18px }
 }
-.hero-logo { display: block; width: clamp(88px, 9vw, 122px); margin-bottom: 25px }
 .intro-text { position: relative }
-.download summary span { flex: 1 }
 .download i { flex: none; width: 18px; position: relative }
 .windows { height: 18px; background: conic-gradient(white 0 0); clip-path: polygon(0 0,46% 0,46% 100%,0 100%,0 54%,100% 54%,100% 100%,54% 100%,54% 0,100% 0,100% 46%,0 46%) }
 .android { height: 10px; background: radial-gradient(circle at 28% 60%,#111 1px, transparent 1.3px),radial-gradient(circle at 72% 60%,#111 1px, transparent 1.3px),white; border-radius: 10px 10px 1px 1px }
@@ -119,6 +116,23 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .mobile-menu[open] summary span { transform: rotate(45deg); box-shadow: none }
 .mobile-menu[open] summary span::after { content: ''; display: block; height: 2px; transform: rotate(90deg); background: #bbb }
 @media (min-width: 950px) {
-  .hero-logo { float: right; width: 32%; margin: 0 2% 16px }
   .intro-description { max-width: 52ch }
+}
+
+.intro-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(24px, 6vw, 88px); align-items: center }
+.intro { background: radial-gradient(ellipse at 82% 32%, #17112d 0%, #08070d 34%, #000 68%) }
+.chat-preview { margin: 0; padding: clamp(12px, 3vw, 22px); border: 1px solid #302642; border-radius: 21px; background: #111017; box-shadow: 0 16px 48px #0008 }
+.preview-head { display: flex; gap: 11px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #ffffff20 }
+.preview-head small { display: block; color: var(--muted) }
+.preview-avatar { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: #dec8ff; background: #302241 }
+.preview-thread { display: grid; gap: 8px; padding-block: 14px }
+.preview-message { width: fit-content; max-width: 100%; padding: 7px 10px; border-radius: 9px; background: #242132 }
+.preview-message time, .preview-message small { color: #c1b6cf; font-size: 12px }
+.preview-message time { white-space: nowrap; margin-left: 5px }
+.preview-outgoing { justify-self: end; background: #38285b }
+.chat-preview figcaption { color: var(--muted); font-size: 13px }
+.questions a { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 740px) {
+  .intro-grid { grid-template-columns: minmax(0, 1fr) }
+  .chat-preview { width: min(100%, 450px) }
 }
