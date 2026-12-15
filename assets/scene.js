@@ -1,8 +1,7 @@
-const sculpture = document.querySelector('.sculpture');
-const surface = sculpture?.querySelector('canvas');
-const gl = surface?.getContext('webgl', { alpha: true, antialias: true });
-
-if (gl) {
+for (const sculpture of document.querySelectorAll('.sculpture')) {
+  const surface = sculpture.querySelector('canvas');
+  const gl = surface.getContext('webgl', { alpha: true, antialias: true });
+  if (!gl) continue;
   try {
     mountSculpture(gl, sculpture, surface);
   } catch (error) {
@@ -79,7 +78,7 @@ function mountSculpture(gl, sculpture, surface) {
   }
   gl.useProgram(program);
 
-  const vertices = makeSculpture();
+  const vertices = makeSculpture(sculpture.dataset.shape);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
@@ -168,12 +167,19 @@ function mountSculpture(gl, sculpture, surface) {
   surface.addEventListener('webglcontextlost', () => sculpture.classList.remove('is-rendered'));
 }
 
-function makeSculpture() {
+function makeSculpture(shape) {
   const tau = 2 * Math.PI;
   const vertices = [];
   const steps = 192;
   const sides = 32;
   function center(t) {
+    if (shape === 'wave') {
+      const radius = 1.15 + 0.21 * Math.cos(5 * t);
+      return [radius * Math.cos(t), radius * Math.sin(t), 0.62 * Math.sin(5 * t)];
+    }
+    if (shape === 'loop') {
+      return [1.32 * Math.cos(t), 0.85 * Math.sin(2 * t), 0.59 * Math.sin(t)];
+    }
     return [
       0.49 * (Math.sin(t) + 2 * Math.sin(2*t)),
       0.49 * (Math.cos(t) - 2 * Math.cos(2*t)),
@@ -193,7 +199,9 @@ function makeSculpture() {
     const across = [a,b,0];
     const up = [-z*b,z*a,x*b-y*a];
     const hue = 0.5 + 0.5 * Math.sin(t*2 + 0.4);
-    const color = [0.07 + hue*0.81, 0.1 + (1-hue)**3 * 0.63, 1];
+    let color = [0.07 + hue*0.81, 0.1 + (1-hue)**3 * 0.63, 1];
+    if (shape === 'wave') color = [0.06, 0.32 + hue * 0.65, 0.98];
+    if (shape === 'loop') color = [0.52 + hue * 0.45, 0.16 + hue * 0.24, 1];
     return Array.from({length: sides}, (_,j) => {
       const angle = tau * j / sides;
       const normal = across.map((value,k) => value*Math.cos(angle) + up[k]*Math.sin(angle));

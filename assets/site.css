@@ -269,3 +269,22 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
     }
   }
 }
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 6vw, 78px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(44px, 6vw, 84px);
+}
+.showcase h2 { font-size: clamp(32px, 4vw, 48px) }
+.showcase h3 { margin: 20px 0 4px; font-size: 18px }
+.showcase p { color: var(--muted) }
+.showcase .sculpture { transform: rotate(-12deg); background: transparent }
+.sculpture[data-shape="wave"]::after { background: #00cfff38 }
+.sculpture[data-shape="loop"]::after { background: #ce49ff38 }
+@media (max-width: 740px) {
+  .showcase { grid-template-columns: minmax(0, 1fr) }
+  .showcase .sculpture { width: min(68vw, 285px) }
+}
