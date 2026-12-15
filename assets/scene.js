@@ -179,6 +179,10 @@ function makeSculpture(shape) {
   const steps = 192;
   const sides = 32;
   function center(t) {
+    if (shape === 'star') {
+      const radius = 1.1 + 0.34 * Math.sin(5 * t);
+      return [radius * Math.cos(t), radius * Math.sin(t), 0.22 * Math.cos(5 * t)];
+    }
     if (shape === 'voice') {
       const radius = 1.14 + 0.13 * Math.sin(8 * t);
       return [radius * Math.cos(t), radius * Math.sin(t), 0.51 * Math.sin(8 * t)];
@@ -214,6 +218,7 @@ function makeSculpture(shape) {
     const up = [-z*b,z*a,x*b-y*a];
     const hue = 0.5 + 0.5 * Math.sin(t*2 + 0.4);
     let color = [0.07 + hue*0.81, 0.1 + (1-hue)**3 * 0.63, 1];
+    if (shape === 'star') color = [1, 0.38 + hue * 0.48, 0.12 + hue * 0.26];
     if (shape === 'voice') color = [0.05, 0.48 + 0.5 * hue, 0.9 - hue * 0.26];
     if (shape === 'video') color = [0.94, 0.18 + hue * 0.47, 0.96 - hue * 0.65];
     if (shape === 'wave') color = [0.06, 0.32 + hue * 0.65, 0.98];

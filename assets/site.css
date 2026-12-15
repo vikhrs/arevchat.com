@@ -290,8 +290,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 }
 
 .call-modes { display: inline-flex; gap: 4px; padding: 4px; background: #101018; border: 1px solid #ffffff30; border-radius: 30px; margin-top: 20px }
-.call-modes button { border: 0; border-radius: 24px; padding: 10px 24px; color: #d3cadf; font: inherit; font-weight: 650; background: transparent; cursor: pointer }
+.call-modes button {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  border: 0;
+  border-radius: 999px;
+ padding: 10px 24px; color: #d3cadf; font: inherit; font-weight: 650; background: transparent; cursor: pointer }
 .call-modes button[aria-pressed="true"] { color: #120a1f; background: #c9bcff; box-shadow: inset 0 2px #ffffff55, 0 2px 6px #0006 }
-.call-modes button:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.call-modes button:active { box-shadow: inset 0 0 0 2px #ad94ff }
+.call-modes button:focus-visible { outline: none; box-shadow: 0 0 0 2px #171124, 0 0 0 4px #e6deff }
+.sculpture[data-shape="star"]::after { background: #ff9a403d }
 #calls [aria-live] { min-height: 12em }
 .sculpture[data-shape="voice"]::after { background: #45ffcd38 }

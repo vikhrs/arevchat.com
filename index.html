@@ -6,9 +6,9 @@
 <meta name="description" content="ArevChat — мессенджер для личных чатов, файлов и звонков. Презентация 1 января 2027 года.">
 <meta name="theme-color" content="#000000">
 <title>ArevChat</title>
-<link rel="stylesheet" href="assets/site.css?v=calls4">
+<link rel="stylesheet" href="assets/site.css?v=audio5">
 <script src="assets/menu.js" defer></script>
-<script src="assets/scene.js?v=calls4" defer></script>
+<script src="assets/scene.js?v=audio5" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/arev.svg">
 </head>
 <body class="promo" id="top">
@@ -90,15 +90,15 @@
     <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
   </figure>
   <div>
-    <h2 id="call-title">Голос или видео</h2>
+    <h2 id="call-title">Аудио и видео</h2>
     <p>Выберите режим, чтобы узнать, как начать разговор из личного чата.</p>
     <div class="call-modes" role="group" aria-label="Вид звонка">
-      <button type="button" data-mode="voice" aria-pressed="true" aria-controls="voice-info">Голос</button>
+      <button type="button" data-mode="voice" aria-pressed="true" aria-controls="voice-info">Аудио</button>
       <button type="button" data-mode="video" aria-pressed="false" aria-controls="video-info">Видео</button>
     </div>
     <div aria-live="polite">
       <div id="voice-info">
-        <h3>Голосовой звонок</h3>
+        <h3>Аудиозвонок</h3>
         <p>Откройте чат с собеседником и выберите аудиозвонок. При первом звонке разрешите доступ к микрофону. Камера для разговора не нужна.</p>
       </div>
       <div id="video-info" hidden>
@@ -107,6 +107,21 @@
       </div>
     </div>
   </div>
+</section>
+<section class="wrap showcase" aria-labelledby="notes-title">
+  <div>
+    <h2 id="notes-title">Под рукой</h2>
+    <h3>Избранное</h3>
+    <p>Отправьте себе ссылку, адрес или список покупок. В «Избранном» они собраны в одном личном чате.</p>
+    <h3>Черновики</h3>
+    <p>Начните ответ и переключитесь на другой разговор. Набранный текст сохранится на этом устройстве, а в списке чатов появится отметка о черновике.</p>
+    <h3>Редактирование сообщений</h3>
+    <p>Ошиблись во времени встречи? Откройте меню своего сообщения, исправьте текст и сохраните изменения.</p>
+  </div>
+  <figure class="sculpture" data-shape="star" aria-label="Объёмная золотистая звезда Избранного">
+    <img class="sculpture-fallback" src="assets/arev.svg" alt="">
+    <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
+  </figure>
 </section>
 <section class="info-panel" id="faq" aria-labelledby="faq-title"><div class="wrap editorial">
 <div class="section-title"><h2 id="faq-title">Частые вопросы</h2></div>
