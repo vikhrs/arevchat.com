@@ -1,5 +1,17 @@
 const canvas = document.querySelector('#galaxy');
 const context = canvas.getContext('2d');
+const mobileMenu = document.querySelector('.mobile-menu');
+if (mobileMenu) {
+  for (const link of mobileMenu.querySelectorAll('a')) {
+    link.addEventListener('click', () => { mobileMenu.open = false; });
+  }
+  mobileMenu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary').focus();
+    }
+  });
+}
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (context) {
@@ -30,11 +42,11 @@ if (context) {
 
   function draw() {
     frame = 0;
-    const progress = reducedMotion.matches ? 1 : Math.min(1, window.scrollY / (height * 1.05));
+    const progress = reducedMotion.matches ? 1 : Math.min(1, window.scrollY / (height * 0.75));
     const assembly = 0.27 + progress * 0.73;
     const compact = width < 720;
-    const centerX = width * (compact ? 0.82 : 0.73);
-    const centerY = height * (compact ? 0.52 : 0.45);
+    const centerX = width * 0.58;
+    const centerY = height * 0.5;
     const radius = Math.min(width * (compact ? 0.68 : 0.43), height * 0.77);
     const tilt = -0.31 + progress * 0.16;
 
