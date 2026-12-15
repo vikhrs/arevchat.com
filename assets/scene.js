@@ -92,83 +92,80 @@ function mountSculpture(gl, sculpture, surface) {
   gl.enable(gl.DEPTH_TEST);
   const angle = gl.getUniformLocation(program, 'angle');
   const aspect = gl.getUniformLocation(program, 'aspect');
-  const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let restingPitch = -0.2;
-  let restingYaw = -0.45;
-  function scrollPose() {
-    const rect = sculpture.getBoundingClientRect();
-    const travel = reduced.matches ? 0 : Math.max(0, Math.min(1, (innerHeight * 0.6 - rect.top) / innerHeight));
-    restingPitch = -0.2 + 0.63 * travel;
-    restingYaw = -0.28 + 1.65 * travel;
-    if (rect.bottom > 0 && rect.top < innerHeight) draw();
-  }
-  window.addEventListener('scroll', scrollPose, { passive: true });
-  reduced.addEventListener('change', scrollPose);
+  let visible = false;
+  let frame = 0;
+  let lastTime = 0;
+  let phase = 0;
+  let pitch = -0.2;
+  let yaw = 0.2;
+  let pointerX = 0;
+  let pointerY = 0;
+  let travel = 0;
 
-  function draw(pitch = restingPitch, yaw = restingYaw) {
-    if (gl.isContextLost()) return;
+  function render(time) {
+    frame = 0;
+    if (!visible || document.hidden || gl.isContextLost()) return;
+    const dt = Math.min(50, time - lastTime);
+    lastTime = time;
+    const width = Math.max(1, Math.round(surface.clientWidth * Math.min(devicePixelRatio, 2)));
+    const height = Math.max(1, Math.round(surface.clientHeight * Math.min(devicePixelRatio, 2)));
+    if (surface.width !== width || surface.height !== height) {
+      surface.width = width;
+      surface.height = height;
+    }
+    gl.viewport(0, 0, width, height);
+    gl.uniform1f(aspect, width / height);
+    if (reduced.matches) {
+      pitch = -0.2;
+      yaw = 0.2;
+    } else {
+      phase += dt * 0.00048;
+      const smooth = 1 - Math.exp(-dt / 145);
+      pitch += (-0.2 + 0.5 * travel + Math.sin(phase) * 0.27 + pointerY - pitch) * smooth;
+      yaw += (-0.28 + travel * 2.4 + Math.cos(phase) * 0.48 + pointerX - yaw) * smooth;
+    }
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(angle, pitch, yaw);
     gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 9);
+    sculpture.classList.add('is-rendered');
+    if (!reduced.matches) schedule();
   }
 
-  function resize() {
-    const density = Math.min(window.devicePixelRatio || 1, 2);
-    surface.width = Math.max(1, Math.round(surface.clientWidth * density));
-    surface.height = Math.max(1, Math.round(surface.clientHeight * density));
-    gl.viewport(0, 0, surface.width, surface.height);
-    gl.uniform1f(aspect, surface.width / surface.height);
-    draw();
+  function schedule() {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(render);
   }
 
-  const observer = new ResizeObserver(resize);
-  surface.addEventListener('webglcontextlost', () => {
-    observer.disconnect();
-    sculpture.classList.remove('is-rendered');
-  });
-  sculpture.addEventListener('pointermove', (event) => {
-    if (!motion.matches || event.pointerType !== 'mouse') return;
+  function updateScroll() {
     const rect = sculpture.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    draw(restingPitch + y * 0.95, restingYaw + x * 1.25);
-  });
-  sculpture.addEventListener('pointerleave', () => draw());
-  sculpture.addEventListener('pointercancel', () => draw());
-  motion.addEventListener('change', () => draw());
+    travel = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
+  }
 
-  let animation = 0;
-  let visible = false;
-  let lastTime = 0;
-  function animate(time) {
-    if (time - lastTime >= 33) {
-      const offset = time * 0.00048;
-      draw(restingPitch + Math.sin(offset) * 0.27, restingYaw + Math.cos(offset) * 0.48);
-      lastTime = time;
-    }
-    animation = requestAnimationFrame(animate);
+  function resetPointer() {
+    pointerX = pointerY = 0;
   }
-  function syncMotion() {
-    cancelAnimationFrame(animation);
-    if (visible && !document.hidden && !reduced.matches && !(motion.matches && sculpture.matches(':hover'))) {
-      animation = requestAnimationFrame(animate);
-    } else {
-      draw();
-    }
-  }
+
+  sculpture.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    const rect = sculpture.getBoundingClientRect();
+    pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 1.25;
+    pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.95;
+  });
+  sculpture.addEventListener('pointerleave', resetPointer);
+  sculpture.addEventListener('pointercancel', resetPointer);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    syncMotion();
+    updateScroll();
+    schedule();
   }).observe(sculpture);
-  document.addEventListener('visibilitychange', syncMotion);
-  reduced.addEventListener('change', syncMotion);
-  sculpture.addEventListener('pointerenter', syncMotion);
-  sculpture.addEventListener('pointerleave', syncMotion);
-  observer.observe(sculpture);
-  resize();
-  scrollPose();
-  sculpture.classList.add('is-rendered');
+  new ResizeObserver(() => {
+    updateScroll();
+    schedule();
+  }).observe(sculpture);
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', schedule);
+  surface.addEventListener('webglcontextlost', () => sculpture.classList.remove('is-rendered'));
 }
 
 function makeSculpture() {
