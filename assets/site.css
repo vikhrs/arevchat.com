@@ -120,19 +120,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 
 .intro-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(24px, 6vw, 88px); align-items: center }
 .intro { background: radial-gradient(ellipse at 82% 32%, #17112d 0%, #08070d 34%, #000 68%) }
-.chat-preview { margin: 0; padding: clamp(12px, 3vw, 22px); border: 1px solid #302642; border-radius: 21px; background: #111017; box-shadow: 0 16px 48px #0008 }
-.preview-head { display: flex; gap: 11px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #ffffff20 }
-.preview-head small { display: block; color: var(--muted) }
-.preview-avatar { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: #dec8ff; background: #302241 }
-.preview-thread { display: grid; gap: 8px; padding-block: 14px }
-.preview-message { width: fit-content; max-width: 100%; padding: 7px 10px; border-radius: 9px; background: #242132 }
-.preview-message time, .preview-message small { color: #c1b6cf; font-size: 12px }
-.preview-message time { white-space: nowrap; margin-left: 5px }
-.preview-outgoing { justify-self: end; background: #38285b }
 .questions a { text-decoration: underline; text-underline-offset: 3px }
 @media (max-width: 740px) {
   .intro-grid { grid-template-columns: minmax(0, 1fr) }
-  .chat-preview { width: min(100%, 450px) }
 }
 
 /* Homepage */
@@ -152,16 +142,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .download small { display: block; margin: 3px 0 0 }
 .download strong { font-size: 11px; padding: 2px 6px; border-radius: 999px; background: #282131; color: #dbcee9 }
 .launch-date { font-size: 13px; margin-top: 13px }
-.chat-preview { padding: 0; overflow: hidden; background: #100e17; border-color: #55416c; transform: perspective(1000px) rotateY(-5deg); box-shadow: 0 22px 65px #0009 }
-.preview-top { display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; background: #1e172c; color: #e6deef; font-size: 13px; font-weight: 650 }
-.preview-top span + span { color: #c1b4cf; font-weight: 450 }
-.preview-head { padding: 13px 15px; background: #15111f }
-.preview-thread { padding: 18px 14px; gap: 11px; background: radial-gradient(ellipse at 75% 30%, #261937, transparent 80%) }
-.preview-message { padding: 9px 11px; font-size: 14px; max-width: 88% }
-.preview-outgoing { background: #493271 }
-.preview-file { display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere }
-.preview-file > span:first-child { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 7px; background: #3a2a57 }
-.preview-file small { display: block; margin-top: 2px }
 .promo .editorial { padding-block: clamp(48px, 7vw, 90px) }
 .promo .section-title h2 { letter-spacing: -.055em }
 .feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
@@ -175,7 +155,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .intro-grid { grid-template-columns: minmax(0, 1fr) }
   .hero-break { display: none }
   .intro h1 { text-wrap: initial }
-  .chat-preview { transform: none; width: min(100%, 470px) }
 }
 @media (max-width: 500px) {
   .feature-list { grid-template-columns: minmax(0, 1fr) }
@@ -184,62 +163,28 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .download i { display: none }
 }
 
-/* The orbit and device sit on separate planes so their depth survives on touch screens. */
-.chat-stage {
-  --pitch: 5deg;
-  --yaw: -14deg;
+
+.sculpture {
   display: grid;
   place-items: center;
-  min-width: 0;
-  min-height: 390px;
-  position: relative;
-  perspective: 1050px;
-}
-.chat-world {
-  width: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--pitch)) rotateY(var(--yaw));
-  transition: transform 480ms cubic-bezier(.2,.7,.25,1);
-}
-.chat-stage.is-tracking .chat-world { transition-duration: 140ms }
-.chat-orbits { position: absolute; inset: -14% -4%; pointer-events: none; transform-style: preserve-3d }
-.chat-orbit {
-  position: absolute;
-  inset: 5% 0;
-  border: 1px solid #aa81ff65;
-  border-top-color: #e5ceffac;
-  border-bottom-color: #5e37a455;
-  border-radius: 50%;
-  box-shadow: 0 0 16px #ab75fb21, inset 0 0 16px #ab75fb26;
-}
-.orbit-outer { transform: translateZ(-190px) rotateZ(-26deg) rotateX(47deg) }
-.orbit-inner { inset: 7% 3%; transform: translateZ(-185px) rotateZ(27deg) rotateY(44deg); opacity: .56 }
-.chat-orb {
-  position: absolute;
-  bottom: 1%;
-  right: 3%;
-  width: clamp(24px, 5vw, 64px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translateZ(52px);
-  background: radial-gradient(circle at 30% 23%, #f9d3ff, #ac76f1 26%, #503594 54%, #150c32 78%);
-  box-shadow: 0 8px 26px #0b032bcc, 0 0 20px #b279ff56;
-}
-.chat-device {
+  min-width: 0;
   position: relative;
-  transform-style: preserve-3d;
-  width: min(91%, 455px);
-  margin: auto;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 58% 47%, #39215360, transparent 64%);
 }
-.chat-stage .chat-preview { width: 100%; transform: translateZ(6px); box-shadow: 4px 3px #33244a, 8px 6px #483568, 10px 8px #70558e, 13px 15px 25px #10071bb0 }
-@media (max-width: 740px) {
-  .chat-stage { --pitch: 4deg; --yaw: -9deg; min-height: 320px; max-width: 500px }
-  .chat-orbits { inset-inline: 1% }
-  .chat-orb { right: 6%; bottom: 8% }
+.sculpture::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 16% 8%;
+  height: 8%;
+  border-radius: 50%;
+  background: #8242d145;
+  filter: blur(20px);
 }
-@media (prefers-reduced-motion: reduce) {
-  .chat-world { transition: none }
-}
-
-.intro { overflow: clip }
+.sculpture-canvas, .sculpture-fallback { grid-area: 1 / 1 }
+.sculpture-canvas { width: 100%; height: 100%; display: block }
+.sculpture-fallback { width: 66%; height: auto }
+.sculpture.is-rendered .sculpture-fallback { visibility: hidden }
+@media (max-width: 740px) { .sculpture { width: min(100%, 460px); justify-self: center } }
