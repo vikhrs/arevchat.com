@@ -34,7 +34,7 @@ function mountSculpture(gl, sculpture, surface) {
       vPosition = p;
       vColor = color;
       float depth = 6.7 - p.z;
-      gl_Position = vec4(3.55*p.x/aspect, 3.55*p.y, depth*0.92-0.8, depth);
+      gl_Position = vec4(3.25*p.x/aspect, 3.25*p.y, depth*0.92-0.8, depth);
     }
   `;
   const fragmentSource = `
@@ -93,8 +93,18 @@ function mountSculpture(gl, sculpture, surface) {
   const angle = gl.getUniformLocation(program, 'angle');
   const aspect = gl.getUniformLocation(program, 'aspect');
   const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const restingPitch = -0.25;
-  const restingYaw = -0.45;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let restingPitch = -0.58;
+  let restingYaw = -0.45;
+  function scrollPose() {
+    const rect = sculpture.getBoundingClientRect();
+    const travel = reduced.matches ? 0 : Math.max(0, Math.min(1, (innerHeight * 0.6 - rect.top) / innerHeight));
+    restingPitch = -0.58 + 0.42 * travel;
+    restingYaw = -0.45 + 1.65 * travel;
+    if (rect.bottom > 0 && rect.top < innerHeight) draw();
+  }
+  window.addEventListener('scroll', scrollPose, { passive: true });
+  reduced.addEventListener('change', scrollPose);
 
   function draw(pitch = restingPitch, yaw = restingYaw) {
     if (gl.isContextLost()) return;
@@ -130,6 +140,7 @@ function mountSculpture(gl, sculpture, surface) {
 
   observer.observe(sculpture);
   resize();
+  scrollPose();
   sculpture.classList.add('is-rendered');
 }
 
@@ -140,7 +151,7 @@ function makeSculpture() {
   const vertices = [];
   const rings = [
     { offset: -0.54, radius: 1.05, tilt: 0.50, phase: 0.4, dark: [0.26, 0.05, 0.82], light: [0.93, 0.18, 0.98] },
-    { offset:  0.54, radius: 1.05, tilt: 1.34, phase: 2.8, dark: [0.08, 0.19, 0.94], light: [0.04, 0.91, 0.99] },
+    { offset:  0.54, radius: 1.05, tilt: 1.08, phase: 2.8, dark: [0.08, 0.19, 0.94], light: [0.04, 0.91, 0.99] },
   ];
 
   for (const ring of rings) {
@@ -181,3 +192,49 @@ function makeSculpture() {
 
   return new Float32Array(vertices);
 }
+
+function mountStars(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const points = Array.from({ length: 720 }, () => ({
+    x: Math.random() * 2 - 1,
+    y: Math.random() * 2 - 1,
+    z: Math.random(),
+    size: Math.random() * 0.9 + 0.25
+  }));
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const distance = reduced.matches ? 0 : window.scrollY / 4200;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = '#d2c9ff';
+    for (const point of points) {
+      const depth = 1.22 - ((point.z + distance) % 1);
+      const x = width * (0.65 + point.x / depth);
+      const y = height * (0.45 + point.y / depth);
+      if (x < 0 || x > width || y < 0 || y > height) continue;
+      ctx.globalAlpha = Math.min(0.65, (1.22 - depth) * 2, (depth - 0.22) * 3);
+      ctx.beginPath();
+      ctx.arc(x, y, point.size / depth, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  function resizeStars() {
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(canvas.clientWidth * ratio);
+    canvas.height = Math.round(canvas.clientHeight * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    paint();
+  }
+  window.addEventListener('resize', resizeStars);
+  reduced.addEventListener('change', paint);
+  window.addEventListener('scroll', () => {
+    if (!reduced.matches && !frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+  resizeStars();
+}
+
+mountStars(document.querySelector('#stars'));

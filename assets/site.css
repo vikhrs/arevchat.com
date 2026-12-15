@@ -188,3 +188,43 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .sculpture-fallback { width: 66%; height: auto }
 .sculpture.is-rendered .sculpture-fallback { visibility: hidden }
 @media (max-width: 740px) { .sculpture { width: min(100%, 460px); justify-self: center } }
+
+.promo { isolation: isolate }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+.promo .intro { background: radial-gradient(ellipse at 76% 45%, #45157650, transparent 53%) }
+.sculpture { width: 100%; transform: rotate(-17deg) scale(1.05) }
+.sculpture-canvas { position: absolute; inset: 0 }
+.sculpture::after { transform: rotate(17deg); background: #3944ff55 }
+.promo .feature-list { gap: 20px; perspective: 1300px }
+.promo .feature-list li {
+  background: linear-gradient(135deg, #211b32eb, #0d0c14f5 75%);
+  border-color: #bca3ff42;
+  box-shadow: 0 4px #241e35, 0 6px #100f17, 0 16px 30px #0006;
+  transform-style: preserve-3d;
+  padding: 23px;
+}
+.promo .feature-icon {
+  transform: translateZ(18px);
+  background: linear-gradient(145deg, #7654b8, #322354);
+  color: #fff;
+  box-shadow: inset 0 1px 1px #fff5, 0 3px #312053, 0 8px 18px #090411aa;
+}
+.promo .feature-list li > div { transform: translateZ(8px) }
+.promo .info-panel { background: linear-gradient(110deg, #100e1ae6, #09080cb0) }
+.promo .questions details { padding-block: 18px }
+.promo .docs a { padding-block: 17px }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .promo .feature-list li { transition: transform .28s ease, border-color .28s ease }
+  .promo .feature-list li:hover, .promo .feature-list li:focus-within {
+    transform: translateY(-5px) rotateX(5deg) rotateY(-4deg);
+    border-color: #bf9affab;
+  }
+  .promo .docs a { transition: transform .2s ease }
+  .promo .docs a:hover { transform: perspective(800px) translateZ(10px); color: #d3baff }
+}
+@media (max-width: 740px) {
+  .promo .intro { overflow: clip }
+  .promo .intro-grid { gap: 10px; padding-block: 32px 12px }
+  .sculpture { width: min(100%, 360px) }
+  .promo .feature-list li { padding: 16px }
+}
