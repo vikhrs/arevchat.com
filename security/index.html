@@ -5,57 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/site.css">
-<title>SECURITY &amp; CRYPTOGRAPHY DISCLOSURE — ArevChat</title>
+<title>SECURITY DISCLOSURE — ArevChat</title>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation">
-<a class="brand" href="../"><span class="mark" aria-hidden="true">✦</span>ArevChat</a>
+<a class="brand" href="../"><span class="mark" aria-hidden="true">A</span>ArevChat</a>
 <a href="../#documents" lang="ru">Все документы</a>
 </nav></header>
 <main class="wrap doc" id="main">
-<h1>SECURITY &amp; CRYPTOGRAPHY DISCLOSURE</h1>
-<p class="notice">Draft for review. The effective date, contact details where applicable, and statements about the service are pending confirmation.</p>
-<p><strong>Effective Date:</strong> [pending]</p>
-<p>This document outlines the security model, authentication mechanics,
-and vulnerability disclosure process for <strong>ArevChat</strong>.</p>
-<hr />
-<h2 id="1-cryptographic-architecture">1. CRYPTOGRAPHIC ARCHITECTURE</h2>
-<ul>
-<li><strong>Transport Layer Security:</strong> All client-to-server
-communications are encrypted in transit using modern TLS protocols to
-prevent eavesdropping and man-in-the-middle (MITM) attacks.</li>
-<li><strong>End-to-End Encryption (E2EE):</strong> Message payloads are
-encrypted locally on the sender's device using industry-standard
-authenticated encryption algorithms prior to transmission. Server
-infrastructure acts solely as a blind relay.</li>
-</ul>
-<hr />
-<h2 id="2-20-minute-rotating-authentication-code">2. 20-MINUTE ROTATING
-AUTHENTICATION CODE</h2>
-<p>To eliminate reliance on vulnerable SMS 2FA or email recovery,
-ArevChat uses a dynamic authentication code that rotates automatically
-every <strong>20 minutes</strong>.</p>
-<ul>
-<li><strong>User Security Responsibility:</strong> If an unauthorized
-party gains physical access to your unlocked device or views your active
-20-minute code during its validity window, your session may be
-compromised.</li>
-<li><strong>No Backdoors:</strong> There is no administrative override
-or "master key" to bypass the 20-minute authentication code.</li>
-</ul>
-<hr />
-<h2 id="3-responsible-vulnerability-disclosure">3. RESPONSIBLE
+<h1>SECURITY DISCLOSURE</h1>
+<p class="notice">Draft for review. The date below is the intended effective date.</p>
+<p><strong>Effective Date:</strong> <time datetime="2027-01-01">January 1, 2027</time></p>
+
+<p>This document describes sign-in codes and how to report security issues to ArevChat.</p>
+<h2 id="sign-in-codes">1. SIGN-IN CODES</h2>
+<p>A sign-in code is valid for up to 20 minutes. Keep it private and share it only with a device you control. If you lose access, ArevChat support cannot restore your account or chat history.</p>
+<h2 id="3-responsible-vulnerability-disclosure">2. RESPONSIBLE
 VULNERABILITY DISCLOSURE</h2>
-<p>We welcome independent security researchers to audit our client
-releases published on <strong><a
-href="https://github.com/vikhrs/my-digital-garden">https://github.com/vikhrs/my-digital-garden</a></strong>.
-If you discover a security vulnerability in ArevChat:</p>
+<p>If you discover a security issue in ArevChat:</p>
 <ol type="1">
 <li>Do not exploit the vulnerability, access other users' accounts, or
 conduct disruptive DDoS/load testing against production servers;</li>
 <li>Send a detailed technical report (including steps to reproduce) to
-<strong>[contact pending]</strong>;</li>
+<strong><a href="mailto:support@arevchat.com">support@arevchat.com</a></strong>;</li>
 <li>Allow us reasonable time to investigate and release a patch before
 publicly disclosing the issue.</li>
 </ol>
