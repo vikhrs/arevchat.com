@@ -228,3 +228,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .sculpture { width: min(100%, 360px) }
   .promo .feature-list li { padding: 16px }
 }
+
+.intro h1 { font-size: clamp(56px, 8.6vw, 110px) }
+.product-name { margin: 15px 0 0; font-size: clamp(19px, 2vw, 26px); line-height: 1.25 }
+.sculpture { transform: rotate(-12deg) scale(1.09) }
+.intro { overflow: clip }
+@media (max-width: 740px) {
+  .sculpture { grid-row: 1; width: min(68vw, 285px) }
+  .promo .intro-grid { padding-block: 10px 38px; gap: 5px }
+  .intro-text { text-align: center }
+  .intro-description, .downloads { margin-inline: auto }
+  .intro-description { margin-top: 12px }
+  .downloads { margin-top: 20px }
+}

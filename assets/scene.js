@@ -52,8 +52,8 @@ function mountSculpture(gl, sculpture, surface) {
       float reflection = pow(max(dot(n,normalize(key+view)),0.),38.);
       float blueReflection = pow(max(dot(n,normalize(fill+view)),0.),12.);
       float rim = pow(1.-max(dot(n,view),0.),3.);
-      vec3 lit = vColor*(0.30+0.78*diffuse)
-        + vec3(0.95,0.82,1.)*reflection*0.58
+      vec3 lit = vColor*(0.22+0.88*diffuse)
+        + vec3(0.95,0.82,1.)*reflection*0.92
         + vec3(0.19,0.47,1.)*blueReflection*0.33
         + vColor*rim*0.31;
       gl_FragColor = vec4(pow(lit,vec3(0.88)),1.);
@@ -94,13 +94,13 @@ function mountSculpture(gl, sculpture, surface) {
   const aspect = gl.getUniformLocation(program, 'aspect');
   const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let restingPitch = -0.58;
+  let restingPitch = -0.2;
   let restingYaw = -0.45;
   function scrollPose() {
     const rect = sculpture.getBoundingClientRect();
     const travel = reduced.matches ? 0 : Math.max(0, Math.min(1, (innerHeight * 0.6 - rect.top) / innerHeight));
-    restingPitch = -0.58 + 0.42 * travel;
-    restingYaw = -0.45 + 1.65 * travel;
+    restingPitch = -0.2 + 0.63 * travel;
+    restingYaw = -0.28 + 1.65 * travel;
     if (rect.bottom > 0 && rect.top < innerHeight) draw();
   }
   window.addEventListener('scroll', scrollPose, { passive: true });
@@ -138,6 +138,33 @@ function mountSculpture(gl, sculpture, surface) {
   sculpture.addEventListener('pointercancel', () => draw());
   motion.addEventListener('change', () => draw());
 
+  let animation = 0;
+  let visible = false;
+  let lastTime = 0;
+  function animate(time) {
+    if (time - lastTime >= 33) {
+      const offset = time * 0.00048;
+      draw(restingPitch + Math.sin(offset) * 0.27, restingYaw + Math.cos(offset) * 0.48);
+      lastTime = time;
+    }
+    animation = requestAnimationFrame(animate);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(animation);
+    if (visible && !document.hidden && !reduced.matches && !(motion.matches && sculpture.matches(':hover'))) {
+      animation = requestAnimationFrame(animate);
+    } else {
+      draw();
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  }).observe(sculpture);
+  document.addEventListener('visibilitychange', syncMotion);
+  reduced.addEventListener('change', syncMotion);
+  sculpture.addEventListener('pointerenter', syncMotion);
+  sculpture.addEventListener('pointerleave', syncMotion);
   observer.observe(sculpture);
   resize();
   scrollPose();
@@ -146,50 +173,47 @@ function mountSculpture(gl, sculpture, surface) {
 
 function makeSculpture() {
   const tau = 2 * Math.PI;
-  const lengthSteps = 128;
-  const crossSteps = 32;
   const vertices = [];
-  const rings = [
-    { offset: -0.54, radius: 1.05, tilt: 0.50, phase: 0.4, dark: [0.26, 0.05, 0.82], light: [0.93, 0.18, 0.98] },
-    { offset:  0.54, radius: 1.05, tilt: 1.08, phase: 2.8, dark: [0.08, 0.19, 0.94], light: [0.04, 0.91, 0.99] },
-  ];
-
-  for (const ring of rings) {
-    function vertex(extent, cross) {
-      const t = extent * tau / lengthSteps;
-      const s = cross * tau / crossSteps;
-      const twist = 0.32 * Math.sin(t + ring.phase);
-      const width = 0.23 + 0.09 * Math.cos(t - ring.phase);
-      const thickness = 0.105;
-      const u = Math.cos(s) * width;
-      const v = Math.sin(s) * thickness;
-      const radial = u * Math.cos(twist) - v * Math.sin(twist);
-      const depth = u * Math.sin(twist) + v * Math.cos(twist);
-      const x = (ring.radius + radial) * Math.cos(t);
-      const y = (ring.radius + radial) * Math.sin(t);
-      const nx = Math.cos(s) / width;
-      const nz = Math.sin(s) / thickness;
-      const rn = nx * Math.cos(twist) - nz * Math.sin(twist);
-      const zn = nx * Math.sin(twist) + nz * Math.cos(twist);
-      const cos = Math.cos(ring.tilt);
-      const sin = Math.sin(ring.tilt);
-      const blend = 0.52 + 0.46 * Math.sin(t + ring.phase);
-      const color = ring.dark.map((value, i) => value * (1 - blend) + ring.light[i] * blend);
-      return [
-        x + ring.offset, y * cos - depth * sin, y * sin + depth * cos,
-        rn * Math.cos(t), rn * Math.sin(t) * cos - zn * sin, rn * Math.sin(t) * sin + zn * cos,
-        ...color,
-      ];
-    }
-
-    for (let i = 0; i < lengthSteps; i++) {
-      for (let j = 0; j < crossSteps; j++) {
-        const a = vertex(i,j), b = vertex(i+1,j), c = vertex(i+1,j+1), d = vertex(i,j+1);
-        vertices.push(...a, ...b, ...c, ...a, ...c, ...d);
-      }
-    }
+  const steps = 192;
+  const sides = 32;
+  function center(t) {
+    return [
+      0.49 * (Math.sin(t) + 2 * Math.sin(2*t)),
+      0.49 * (Math.cos(t) - 2 * Math.cos(2*t)),
+      -0.56 * Math.sin(3*t)
+    ];
   }
-
+  function unit(vector) {
+    const length = Math.hypot(...vector);
+    return vector.map(value => value / length);
+  }
+  function section(i) {
+    const t = tau * i / steps;
+    const origin = center(t);
+    const next = center(t + 0.001);
+    const [x,y,z] = unit(next.map((value,k) => value - origin[k]));
+    const [a,b] = unit([-y,x]);
+    const across = [a,b,0];
+    const up = [-z*b,z*a,x*b-y*a];
+    const hue = 0.5 + 0.5 * Math.sin(t*2 + 0.4);
+    const color = [0.07 + hue*0.81, 0.1 + (1-hue)**3 * 0.63, 1];
+    return Array.from({length: sides}, (_,j) => {
+      const angle = tau * j / sides;
+      const normal = across.map((value,k) => value*Math.cos(angle) + up[k]*Math.sin(angle));
+      const position = origin.map((value,k) => value + normal[k]*0.285);
+      return [...position,...normal,...color];
+    });
+  }
+  let previous = section(0);
+  for (let i = 1; i <= steps; i++) {
+    const current = section(i);
+    for (let j = 0; j < sides; j++) {
+      const k = (j + 1) % sides;
+      vertices.push(...previous[j], ...current[j], ...current[k],
+        ...previous[j], ...current[k], ...previous[k]);
+    }
+    previous = current;
+  }
   return new Float32Array(vertices);
 }
 
