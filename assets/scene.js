@@ -302,7 +302,7 @@ for (const button of modes) {
       document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
     }
     callArt.dataset.shape = mode;
-    callArt.setAttribute('aria-label', mode === 'voice' ? 'Объёмная звуковая волна' : 'Объёмная рамка видео');
+    callArt.setAttribute('aria-label', mode === 'voice' ? callArt.dataset.voiceLabel : callArt.dataset.videoLabel);
     callArt.dispatchEvent(new Event('shapechange'));
   });
 }

@@ -1,25 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ArevChat — мессенджер для личных чатов, файлов и звонков. Презентация 1 января 2027 года.">
+<meta name="description" data-msg="0" content="ArevChat — private chats, files and calls. Coming January 1, 2027.">
 <meta name="theme-color" content="#000000">
 <title>ArevChat</title>
-<link rel="stylesheet" href="assets/site.css?v=contacts6">
+<link rel="stylesheet" href="assets/site.css?v=lang7">
 <script src="assets/menu.js" defer></script>
-<script src="assets/scene.js?v=audio5" defer></script>
+<script src="assets/scene.js?v=lang7" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/arev.svg">
 </head>
 <body class="promo" id="top">
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main"><!--msg:1-->Skip to content</a>
 <header class="site-header">
-<nav class="wrap" aria-label="Основная навигация">
+<nav class="wrap" data-msg="2" aria-label="Main navigation">
 <a class="brand" href="#top"><img class="mark" src="assets/arev.svg" alt="">ArevChat</a>
-<div class="navlinks"><a href="#apps">Приложения</a><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#documents">Документы</a></div>
+<div class="navlinks"><a href="#apps"><!--msg:3-->Apps</a><a href="#features"><!--msg:4-->Features</a><a href="#faq"><!--msg:5-->FAQ</a><a href="#documents"><!--msg:6-->Documents</a></div>
+<label class="locale" dir="ltr"><span aria-hidden="true">EN</span><select aria-label="Language" data-msg="112">
+<option value="en" lang="en">English</option><option value="hy" lang="hy">Հայերեն</option><option value="el" lang="el">Ελληνικά</option><option value="ar" lang="ar">العربية</option><option value="ru" lang="ru">Русский</option></select></label>
 <details class="mobile-menu">
-<summary aria-label="Меню"><span></span></summary>
-<div><a href="#apps">Приложения</a><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#documents">Документы</a></div>
+<summary data-msg="7" aria-label="Menu"><span></span></summary>
+<div><a href="#apps"><!--msg:8-->Apps</a><a href="#features"><!--msg:9-->Features</a><a href="#faq"><!--msg:10-->FAQ</a><a href="#documents"><!--msg:11-->Documents</a></div>
 </details>
 </nav>
 </header>
@@ -29,124 +31,124 @@
 <div class="wrap intro-grid">
 <div class="intro-text">
 <h1 id="launch-title">ArevChat</h1>
-<p class="product-name">Личные чаты без номера телефона</p>
-<p class="intro-description">Найдите собеседника по юзернейму. Отправляйте сообщения, файлы и голосовые, начинайте аудио- и видеозвонки прямо из чата.</p>
-<ul class="downloads" id="apps" aria-label="Доступность приложений ArevChat">
-  <li class="download"><i class="android" aria-hidden="true"></i><span>Android <small>APK</small></span><strong>Скоро</strong></li>
-  <li class="download"><i class="windows" aria-hidden="true"></i><span>Windows</span><strong>Скоро</strong></li>
+<p class="product-name"><!--msg:12-->Private chats without a phone number</p>
+<p class="intro-description"><!--msg:13-->Find people by username. Send messages, files and voice notes or start an audio or video call right from the chat.</p>
+<ul class="downloads" id="apps" data-msg="14" aria-label="ArevChat app availability">
+  <li class="download"><i class="android" aria-hidden="true"></i><span>Android <small>APK</small></span><strong><!--msg:15-->Coming soon</strong></li>
+  <li class="download"><i class="windows" aria-hidden="true"></i><span>Windows</span><strong><!--msg:16-->Coming soon</strong></li>
 </ul>
-<p class="launch-date">Презентация <time datetime="2027-01-01">1 января 2027</time></p>
+<p class="launch-date"><!--msg:17-->Presentation <time datetime="2027-01-01"><!--msg:18-->January 1, 2027</time></p>
 </div>
-<figure class="sculpture" aria-label="Объёмная петля в цветах ArevChat">
+<figure class="sculpture" data-msg="19" aria-label="3D loop in ArevChat colors">
   <img class="sculpture-fallback" src="assets/arev.svg" alt="">
   <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
 </figure>
 </div>
 </section>
 <section class="wrap editorial" id="features" aria-labelledby="features-title">
-<div class="section-title"><h2 id="features-title">Возможности ArevChat</h2></div>
+<div class="section-title"><h2 id="features-title"><!--msg:20-->ArevChat features</h2></div>
 <ul class="feature-list">
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z M8 8h8M8 12h5"/></svg></span><div><h3>Ответы, реакции и поиск</h3><p>Ответьте на конкретное сообщение, поставьте реакцию или закрепите важное. Чтобы найти старое сообщение, откройте поиск внутри чата и введите слово или фразу. Закрепления пригодятся для адреса, списка дел или ссылки, к которой вы часто возвращаетесь.</p></div></li>
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 10v-4a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z M5 11a7 7 0 0 0 14 0 M12 18v4"/></svg></span><div><h3>Фото, файлы и голосовые</h3><p>Делитесь фотографиями и документами в той же переписке, где их обсуждаете. Если ответ проще надиктовать, запишите голосовое сообщение и отправьте его собеседнику.</p></div></li>
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3z M15 10l6-3v10l-6-3"/></svg></span><div><h3>Аудио- и видеозвонки</h3><p>Откройте личный чат и выберите голосовой или видеозвонок. Для разговора понадобится доступ к микрофону, а для видео — ещё и к камере.</p></div></li>
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 20a8 6 0 0 0-16 0M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg></span><div><h3>Аккаунт по юзернейму</h3><p>Выберите отображаемое имя и юзернейм. Номер телефона и электронная почта при регистрации не нужны.</p></div></li>
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 13a5 5 0 1 1 3 3l-5 5H4v-5z M16 8h.1"/></svg></span><div><h3>Вход по коду</h3><p>Создайте 12-символьный код на устройстве, где уже выполнен вход. Код действует до 20 минут. Поддержка не восстанавливает аккаунт и историю переписки.</p></div></li>
-<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg></span><div><h3>Шифрование личных сообщений</h3><p>ArevChat использует AES-GCM для шифрования личных сообщений. Подробнее о том, какие данные обрабатываются при входе и доставке, написано в <a href="privacy/">политике конфиденциальности</a>.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z M8 8h8M8 12h5"/></svg></span><div><h3><!--msg:21-->Replies, reactions and search</h3><p><!--msg:22-->Reply to a specific message, react or pin something important. Search the chat by word or phrase. Pin an address, a to-do list or a link you use often.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 10v-4a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z M5 11a7 7 0 0 0 14 0 M12 18v4"/></svg></span><div><h3><!--msg:23-->Photos, files and voice notes</h3><p><!--msg:24-->Share photos and documents where you discuss them. When talking is easier than typing, record a voice note.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3z M15 10l6-3v10l-6-3"/></svg></span><div><h3><!--msg:25-->Audio and video calls</h3><p><!--msg:26-->Start an audio or video call in a private chat. Allow microphone access for calls and camera access for video.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 20a8 6 0 0 0-16 0M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg></span><div><h3><!--msg:27-->Choose a username</h3><p><!--msg:28-->Sign up with a display name and username. No phone number or email required.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 13a5 5 0 1 1 3 3l-5 5H4v-5z M16 8h.1"/></svg></span><div><h3><!--msg:29-->Sign in with a code</h3><p><!--msg:30-->Generate a 12-character code on a signed-in device. It lasts up to 20 minutes. Support cannot restore accounts or chat history.</p></div></li>
+<li><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg></span><div><h3><!--msg:31-->Private message encryption</h3><p><!--msg:32-->ArevChat encrypts private messages with AES-GCM. For details about data processed during sign-in and delivery, see our <a href="privacy/"><!--msg:33-->Privacy Policy</a>.</p></div></li>
 </ul>
 </section>
 <section class="wrap showcase" aria-labelledby="conversation-title">
-<figure class="sculpture" data-shape="wave" aria-label="Голубая волна, замкнутая в кольцо">
+<figure class="sculpture" data-shape="wave" data-msg="34" aria-label="Blue wave forming a ring">
   <img class="sculpture-fallback" src="assets/arev.svg" alt="">
   <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
 </figure>
 <div>
-<h2 id="conversation-title">Когда в чате много сообщений</h2>
-<h3>Закрепите договорённости</h3>
-<p>Адрес встречи, время и ссылку на маршрут удобно собрать в одном сообщении и закрепить. Сам чат тоже можно закрепить в списке разговоров.</p>
-<h3>Вернитесь к конкретной реплике</h3>
-<p>Введите в поиске по чату слово из разговора. Выберите найденное сообщение и ответьте на него, чтобы собеседник видел, о чём речь.</p>
-<h3>Запланируйте отправку</h3>
-<p>Напишите сообщение заранее и выберите дату и время отправки. Так поздравление или напоминание можно подготовить ещё вечером.</p>
+<h2 id="conversation-title"><!--msg:35-->Keeping up with busy chats</h2>
+<h3><!--msg:36-->Pin your plans</h3>
+<p><!--msg:37-->Put the meeting place, time and directions in one message and pin it. You can also pin the chat to your conversation list.</p>
+<h3><!--msg:38-->Find a specific reply</h3>
+<p><!--msg:39-->Search the chat for a word you remember. Select the message and reply to it to keep the context clear.</p>
+<h3><!--msg:40-->Schedule a message</h3>
+<p><!--msg:41-->Write a message and choose a delivery date and time. Prepare a birthday greeting or reminder the night before.</p>
 </div>
 </section>
 <section class="wrap showcase" aria-labelledby="access-title">
 <div>
-<h2 id="access-title">Вход с нового устройства</h2>
-<h3>Получите код</h3>
-<p>Откройте ArevChat там, где вы уже вошли в аккаунт. Скопируйте 12-символьный код и введите его на новом устройстве. Код действует до 20 минут.</p>
-<h3>Если код увидел кто-то ещё</h3>
-<p>Выпустите новый код на устройстве с активным входом. Старый код будет отозван. Никому не пересылайте код, даже если его запрашивают от имени поддержки.</p>
-<h3>Перед сменой телефона</h3>
-<p>Убедитесь, что смогли войти на новом устройстве, прежде чем очищать старое. Поддержка не восстанавливает аккаунты и историю переписки.</p>
+<h2 id="access-title"><!--msg:42-->Signing in on a new device</h2>
+<h3><!--msg:43-->Get a code</h3>
+<p><!--msg:44-->Open ArevChat on a signed-in device. Copy the 12-character code to the new device. It works for up to 20 minutes.</p>
+<h3><!--msg:45-->If someone sees your code</h3>
+<p><!--msg:46-->Generate another code on your signed-in device to revoke the old one. Never share your code, even with someone claiming to be support.</p>
+<h3><!--msg:47-->Before switching phones</h3>
+<p><!--msg:48-->Sign in on the new phone before wiping the old one. Support cannot restore accounts or chat history.</p>
 </div>
-<figure class="sculpture" data-shape="loop" aria-label="Фиолетовая лента в форме знака бесконечности">
+<figure class="sculpture" data-shape="loop" data-msg="49" aria-label="Purple infinity ribbon">
   <img class="sculpture-fallback" src="assets/arev.svg" alt="">
   <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
 </figure>
 </section>
 <section class="wrap showcase" id="calls" aria-labelledby="call-title">
-  <figure class="sculpture" data-shape="voice" aria-label="Объёмная звуковая волна">
+  <figure class="sculpture" data-shape="voice" data-msg="50" aria-label="3D sound wave">
     <img class="sculpture-fallback" src="assets/arev.svg" alt="">
     <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
   </figure>
   <div>
-    <h2 id="call-title">Аудио и видео</h2>
-    <p>Выберите режим, чтобы узнать, как начать разговор из личного чата.</p>
-    <div class="call-modes" role="group" aria-label="Вид звонка">
-      <button type="button" data-mode="voice" aria-pressed="true" aria-controls="voice-info">Аудио</button>
-      <button type="button" data-mode="video" aria-pressed="false" aria-controls="video-info">Видео</button>
+    <h2 id="call-title"><!--msg:51-->Audio and video</h2>
+    <p><!--msg:52-->Choose a mode to see how to call someone from a private chat.</p>
+    <div class="call-modes" role="group" data-msg="53" aria-label="Call type">
+      <button type="button" data-mode="voice" aria-pressed="true" aria-controls="voice-info"><!--msg:54-->Audio</button>
+      <button type="button" data-mode="video" aria-pressed="false" aria-controls="video-info"><!--msg:55-->Video</button>
     </div>
     <div aria-live="polite">
       <div id="voice-info">
-        <h3>Аудиозвонок</h3>
-        <p>Откройте чат с собеседником и выберите аудиозвонок. При первом звонке разрешите доступ к микрофону. Камера для разговора не нужна.</p>
+        <h3><!--msg:56-->Audio call</h3>
+        <p><!--msg:57-->Open the chat and select audio call. Allow microphone access on your first call. No camera needed.</p>
       </div>
       <div id="video-info" hidden>
-        <h3>Видеозвонок</h3>
-        <p>Выберите видеозвонок в личном чате и разрешите доступ к камере и микрофону. Если собеседник вас не видит, проверьте разрешение на использование камеры.</p>
+        <h3><!--msg:58-->Video call</h3>
+        <p><!--msg:59-->Select video call in a private chat and allow camera and microphone access. If the other person cannot see you, check camera permissions.</p>
       </div>
     </div>
   </div>
 </section>
 <section class="wrap showcase" aria-labelledby="notes-title">
   <div>
-    <h2 id="notes-title">Под рукой</h2>
-    <h3>Избранное</h3>
-    <p>Отправьте себе ссылку, адрес или список покупок. В «Избранном» они собраны в одном личном чате.</p>
-    <h3>Черновики</h3>
-    <p>Начните ответ и переключитесь на другой разговор. Набранный текст сохранится на этом устройстве, а в списке чатов появится отметка о черновике.</p>
-    <h3>Редактирование сообщений</h3>
-    <p>Ошиблись во времени встречи? Откройте меню своего сообщения, исправьте текст и сохраните изменения.</p>
+    <h2 id="notes-title"><!--msg:60-->Close at hand</h2>
+    <h3><!--msg:61-->Saved Messages</h3>
+    <p><!--msg:62-->Send yourself links, addresses or shopping lists. Saved Messages keeps them in a single private chat.</p>
+    <h3><!--msg:63-->Drafts</h3>
+    <p><!--msg:64-->Switch chats mid-reply. Your text stays on this device and a draft label appears in the chat list.</p>
+    <h3><!--msg:65-->Edit messages</h3>
+    <p><!--msg:66-->Wrong meeting time? Open your message menu, edit the text and save.</p>
   </div>
-  <figure class="sculpture" data-shape="star" aria-label="Объёмная золотистая звезда Избранного">
+  <figure class="sculpture" data-shape="star" data-msg="67" aria-label="Golden 3D star for Saved Messages">
     <img class="sculpture-fallback" src="assets/arev.svg" alt="">
     <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
   </figure>
 </section>
 <section class="info-panel" id="faq" aria-labelledby="faq-title"><div class="wrap editorial">
-<div class="section-title"><h2 id="faq-title">Частые вопросы</h2></div>
+<div class="section-title"><h2 id="faq-title"><!--msg:68-->Frequently asked questions</h2></div>
 <div class="questions">
-<details><summary>Чем отличается удаление чата у себя и у обоих?</summary><p>Если удалить чат только у себя, у собеседника останется его копия. Для удаления переписки у обоих участников предусмотрен отдельный вариант с подтверждением.</p></details>
-<details><summary>Куда сообщить о спаме или мошенничестве?</summary><p>Пришлите имя пользователя, примерное время и описание ситуации на <a href="mailto:abuse@arevchat.com">abuse@arevchat.com</a>. Подробнее о жалобах и обжаловании ограничений читайте в <a href="acceptable-use/">правилах использования</a>.</p></details>
-<details><summary>Когда презентация?</summary><p>Презентация ArevChat запланирована на 1 января 2027 года. Приложения для Android и Windows пока недоступны.</p></details>
-<details><summary>Нужен ли номер для регистрации?</summary><p>Нет. При регистрации нужны отображаемое имя и имя пользователя.</p></details>
-<details><summary>Что делать, если я потерял доступ?</summary><p>Если есть устройство с активным входом, создайте на нём новый код. Без действующего кода и доступа к устройству поддержка не может восстановить аккаунт или историю чатов.</p></details>
-<details><summary>Как найти собеседника?</summary><p>Попросите собеседника поделиться своим именем пользователя и введите его в поиске ArevChat.</p></details>
-<details><summary>Где прочитать условия регистрации?</summary><p>Условия пользования сервисом описаны в <a href="terms/">Пользовательском соглашении</a>, а работа с данными — в <a href="privacy/">Политике конфиденциальности</a>.</p></details>
+<details><summary><!--msg:69-->What happens when I delete a chat?</summary><p><!--msg:70-->Deleting it for yourself leaves the other person’s copy intact. To delete it for both participants, select that option and confirm.</p></details>
+<details><summary><!--msg:71-->Where can I report spam or fraud?</summary><p><!--msg:72-->Send the username, approximate time and a description to <a href="mailto:abuse@arevchat.com">abuse@arevchat.com</a><!--msg:73-->. For more on reports and appeals, see our <a href="acceptable-use/"><!--msg:74-->Acceptable Use Policy</a>.</p></details>
+<details><summary><!--msg:75-->When is the presentation?</summary><p><!--msg:76-->ArevChat’s presentation is scheduled for January 1, 2027. Android and Windows apps are not yet available.</p></details>
+<details><summary><!--msg:77-->Do I need a phone number?</summary><p><!--msg:78-->No. Just choose a display name and username.</p></details>
+<details><summary><!--msg:79-->What if I lose access?</summary><p><!--msg:80-->Generate a new code on a signed-in device. Without a valid code or access to that device, support cannot restore your account or chats.</p></details>
+<details><summary><!--msg:81-->How do I find someone?</summary><p><!--msg:82-->Ask for their username and enter it in ArevChat search.</p></details>
+<details><summary><!--msg:83-->Where can I read the sign-up terms?</summary><p><!--msg:84-->Read our <a href="terms/"><!--msg:85-->Terms of Service</a><!--msg:86--> and see how we handle data in our <a href="privacy/"><!--msg:87-->Privacy Policy</a>.</p></details>
 </div>
 </div></section>
 <section class="wrap editorial" id="documents" aria-labelledby="documents-title">
-<div class="section-title"><h2 id="documents-title">Документы</h2><p>Документы на английском языке.</p></div>
+<div class="section-title"><h2 id="documents-title"><!--msg:88-->Documents</h2><p><!--msg:89-->All documents are in English.</p></div>
 <ul class="docs">
-<li><a href="terms/">Условия использования <span aria-hidden="true">→</span></a></li>
-<li><a href="privacy/">Политика конфиденциальности <span aria-hidden="true">→</span></a></li>
-<li><a href="acceptable-use/">Правила использования <span aria-hidden="true">→</span></a></li>
-<li><a href="dmca/">Авторские права и DMCA <span aria-hidden="true">→</span></a></li>
-<li><a href="child-safety/">Безопасность детей <span aria-hidden="true">→</span></a></li>
-<li><a href="law-enforcement/">Запросы правоохранительных органов <span aria-hidden="true">→</span></a></li>
-<li><a href="security/">Безопасность <span aria-hidden="true">→</span></a></li>
-<li><a href="export-compliance/">Экспортный контроль и санкции <span aria-hidden="true">→</span></a></li>
-<li><a href="eula/">Лицензионное соглашение <span aria-hidden="true">→</span></a></li>
+<li><a href="terms/"><!--msg:90-->Terms of Service <span aria-hidden="true">→</span></a></li>
+<li><a href="privacy/"><!--msg:91-->Privacy Policy <span aria-hidden="true">→</span></a></li>
+<li><a href="acceptable-use/"><!--msg:92-->Acceptable Use Policy <span aria-hidden="true">→</span></a></li>
+<li><a href="dmca/"><!--msg:93-->Copyright and DMCA <span aria-hidden="true">→</span></a></li>
+<li><a href="child-safety/"><!--msg:94-->Child Safety <span aria-hidden="true">→</span></a></li>
+<li><a href="law-enforcement/"><!--msg:95-->Law Enforcement Requests <span aria-hidden="true">→</span></a></li>
+<li><a href="security/"><!--msg:96-->Security <span aria-hidden="true">→</span></a></li>
+<li><a href="export-compliance/"><!--msg:97-->Export Controls and Sanctions <span aria-hidden="true">→</span></a></li>
+<li><a href="eula/"><!--msg:98-->License Agreement <span aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 </main>
@@ -154,21 +156,21 @@
 <div class="wrap">
 <div class="footer-grid">
 <div><a class="brand" href="#top"><img class="mark" src="assets/arev.svg" alt="">ArevChat</a></div>
-<div><h2>Приложения</h2><a href="#apps">Android · Скоро</a><a href="#apps">Windows · Скоро</a></div>
-<div><h2>Информация</h2><a href="#faq">Частые вопросы</a><a href="privacy/">Конфиденциальность</a><a href="#documents">Все документы</a></div>
+<div><h2><!--msg:99-->Apps</h2><a href="#apps"><!--msg:100-->Android · Coming soon</a><a href="#apps"><!--msg:101-->Windows · Coming soon</a></div>
+<div><h2><!--msg:102-->Information</h2><a href="#faq"><!--msg:103-->FAQ</a><a href="privacy/"><!--msg:104-->Privacy</a><a href="#documents"><!--msg:105-->All documents</a></div>
 <div class="footer-support">
-  <h2>Поддержка</h2>
+  <h2><!--msg:106-->Support</h2>
   <dl>
-    <div><dt>Общие вопросы и обжалование</dt><dd><a href="mailto:support@arevchat.com">support@arevchat.com</a></dd></div>
-    <div><dt>Персональные данные</dt><dd><a href="mailto:privacy@arevchat.com">privacy@arevchat.com</a></dd></div>
-    <div><dt>Жалобы и безопасность детей</dt><dd><a href="mailto:abuse@arevchat.com">abuse@arevchat.com</a></dd></div>
-    <div><dt>Уязвимости</dt><dd><a href="mailto:security@arevchat.com">security@arevchat.com</a></dd></div>
-    <div><dt>Правовые вопросы</dt><dd><a href="mailto:legal@arevchat.com">legal@arevchat.com</a></dd></div>
+    <div><dt><!--msg:107-->General questions and appeals</dt><dd><a href="mailto:support@arevchat.com">support@arevchat.com</a></dd></div>
+    <div><dt><!--msg:108-->Personal data</dt><dd><a href="mailto:privacy@arevchat.com">privacy@arevchat.com</a></dd></div>
+    <div><dt><!--msg:109-->Reports and child safety</dt><dd><a href="mailto:abuse@arevchat.com">abuse@arevchat.com</a></dd></div>
+    <div><dt><!--msg:110-->Security vulnerabilities</dt><dd><a href="mailto:security@arevchat.com">security@arevchat.com</a></dd></div>
+    <div><dt><!--msg:111-->Legal inquiries</dt><dd><a href="mailto:legal@arevchat.com">legal@arevchat.com</a></dd></div>
   </dl>
 </div>
 </div>
 <p class="footer-end">© ArevChat</p>
 </div>
 </footer>
-</body>
+<script src="assets/language.js?v=lang7"></script></body>
 </html>
