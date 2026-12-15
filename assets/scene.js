@@ -162,6 +162,12 @@ function mountSculpture(gl, sculpture, surface) {
     schedule();
   }).observe(sculpture);
   window.addEventListener('scroll', updateScroll, { passive: true });
+  sculpture.addEventListener('shapechange', () => {
+    const next = makeSculpture(sculpture.dataset.shape);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, next, gl.STATIC_DRAW);
+    schedule();
+  });
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', schedule);
   surface.addEventListener('webglcontextlost', () => sculpture.classList.remove('is-rendered'));
@@ -173,6 +179,14 @@ function makeSculpture(shape) {
   const steps = 192;
   const sides = 32;
   function center(t) {
+    if (shape === 'voice') {
+      const radius = 1.14 + 0.13 * Math.sin(8 * t);
+      return [radius * Math.cos(t), radius * Math.sin(t), 0.51 * Math.sin(8 * t)];
+    }
+    if (shape === 'video') {
+      const radius = 1.33 / Math.pow(Math.pow(Math.cos(t), 6) + Math.pow(Math.sin(t), 6), 1 / 6);
+      return [radius * Math.cos(t), 0.68 * radius * Math.sin(t), 0.36 * Math.sin(2 * t)];
+    }
     if (shape === 'wave') {
       const radius = 1.15 + 0.21 * Math.cos(5 * t);
       return [radius * Math.cos(t), radius * Math.sin(t), 0.62 * Math.sin(5 * t)];
@@ -200,6 +214,8 @@ function makeSculpture(shape) {
     const up = [-z*b,z*a,x*b-y*a];
     const hue = 0.5 + 0.5 * Math.sin(t*2 + 0.4);
     let color = [0.07 + hue*0.81, 0.1 + (1-hue)**3 * 0.63, 1];
+    if (shape === 'voice') color = [0.05, 0.48 + 0.5 * hue, 0.9 - hue * 0.26];
+    if (shape === 'video') color = [0.94, 0.18 + hue * 0.47, 0.96 - hue * 0.65];
     if (shape === 'wave') color = [0.06, 0.32 + hue * 0.65, 0.98];
     if (shape === 'loop') color = [0.52 + hue * 0.45, 0.16 + hue * 0.24, 1];
     return Array.from({length: sides}, (_,j) => {
@@ -267,3 +283,21 @@ function mountStars(canvas) {
 }
 
 mountStars(document.querySelector('#stars'));
+
+const calls = document.querySelector('#calls');
+const modes = calls.querySelectorAll('[data-mode]');
+const callArt = calls.querySelector('.sculpture');
+for (const button of modes) {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.mode;
+    if (mode === callArt.dataset.shape) return;
+    for (const option of modes) {
+      const selected = option === button;
+      option.setAttribute('aria-pressed', String(selected));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+    }
+    callArt.dataset.shape = mode;
+    callArt.setAttribute('aria-label', mode === 'voice' ? 'Объёмная звуковая волна' : 'Объёмная рамка видео');
+    callArt.dispatchEvent(new Event('shapechange'));
+  });
+}
