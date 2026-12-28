@@ -378,3 +378,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .product-switch button:focus-visible { outline: 2px solid white; outline-offset: 2px }
 .ai-presentation .ai-details { padding-top: 0 }
 @media (max-width:740px) { .product-switch { margin-inline: auto } }
+
+.product-switch button { appearance: none; -webkit-tap-highlight-color: transparent; outline: none; border-radius: 999px; transition: background .22s, color .22s, box-shadow .22s }
+.product-switch button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #e6deff, 0 0 14px #b69aff55 }
+.product-switch button[aria-pressed="true"] { box-shadow: inset 0 1px #fff8, 0 0 14px #a88aff44 }
+.ai-details .feature-list li { min-height: 180px; }
+.ai-details .feature-icon { display:grid; place-items:center; font-size: 24px; }
+@media(prefers-reduced-motion:reduce){.product-switch button{transition:none}}
