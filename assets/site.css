@@ -369,3 +369,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .ai-presentation .sculpture { background: radial-gradient(circle, #6344b23d, transparent 67%) }
 .ai-presentation .sculpture-fallback { width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f0caff, #9b57ff 22%, #4733c9 52%, #12174f 78%, #07091c); box-shadow: 0 0 45px #805cff66 }
 @media (max-width: 740px) { .ai-presentation .showcase { text-align: center; gap: 18px } .ai-presentation .ai-copy { margin-inline: auto } }
+
+/* Product selector */
+#ai[hidden], #messenger-content[hidden] { display: none !important }
+.product-switch { display: flex; width: min(100%,440px); gap: 5px; padding: 5px; margin-top: 20px; border: 1px solid #ffffff25; border-radius: 999px; background: #111019 }
+.product-switch button { flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 11px 8px; background: transparent; color: #b6b5c3; font: inherit; font-weight: 650; cursor: pointer; overflow-wrap: anywhere }
+.product-switch button[aria-pressed="true"] { background: #d3c4ff; color: #170e2b; box-shadow: inset 0 1px #fff8, 0 2px 6px #0006 }
+.product-switch button:focus-visible { outline: 2px solid white; outline-offset: 2px }
+.ai-presentation .ai-details { padding-top: 0 }
+@media (max-width:740px) { .product-switch { margin-inline: auto } }
