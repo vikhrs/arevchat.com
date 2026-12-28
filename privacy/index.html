@@ -14,7 +14,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="../"><img class="mark" src="../assets/arev.svg" alt="">ArevChat</a>
-<a href="../#documents" lang="ru">Все документы</a>
+<a href="../#documents" lang="en" id="documents-link">All documents</a>
+<script>
+(() => {
+  const labels = { en: 'All documents', ru: 'Все документы', hy: 'Բոլոր փաստաթղթերը', el: 'Όλα τα έγγραφα', ar: 'جميع المستندات' };
+  let locale = 'en';
+  try {
+    const saved = localStorage.getItem('arevchat.locale');
+    if (Object.hasOwn(labels, saved)) locale = saved;
+  } catch {}
+  const link = document.getElementById('documents-link');
+  link.textContent = labels[locale];
+  link.lang = locale;
+  link.dir = locale === 'ar' ? 'rtl' : 'ltr';
+})();
+</script>
 </nav></header>
 <main class="wrap doc" id="main">
 <h1>PRIVACY POLICY</h1>
