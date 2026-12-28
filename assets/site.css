@@ -357,3 +357,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .promo .download span,.promo .download strong {grid-column:2;margin:0}
 .promo .download small {display:inline;margin-inline-start:3px}
 @media(max-width:540px){.promo .download{grid-template-columns:1fr;justify-items:center}.promo .download i{display:none}.promo .download span,.promo .download strong{grid-column:1}}
+
+/* ArevChat AI presentation */
+.ai-presentation { border-block: 1px solid var(--line); background: radial-gradient(ellipse at 75% 48%, #25134d88, transparent 65%); overflow: clip }
+.ai-presentation .showcase { border-top: 0; padding-block: clamp(44px, 8vw, 100px) }
+.ai-presentation .ai-kicker { color: #c9b5ff; font-weight: 650; margin-bottom: 12px }
+.ai-presentation h2 { font-size: clamp(36px, 5vw, 62px); text-wrap: balance }
+.ai-presentation .ai-copy { margin-block: 14px; max-width: 48ch; font-size: 17px }
+.ai-presentation .ai-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 22px; border-radius: 999px; background: #d3c4ff; color: #170e2b; font-weight: 700; box-shadow: 0 4px 0 #7962b4, 0 10px 24px #7549d633 }
+.ai-presentation .ai-link:hover { background: #eee7ff }
+.ai-presentation .sculpture { background: radial-gradient(circle, #6344b23d, transparent 67%) }
+.ai-presentation .sculpture-fallback { width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f0caff, #9b57ff 22%, #4733c9 52%, #12174f 78%, #07091c); box-shadow: 0 0 45px #805cff66 }
+@media (max-width: 740px) { .ai-presentation .showcase { text-align: center; gap: 18px } .ai-presentation .ai-copy { margin-inline: auto } }
