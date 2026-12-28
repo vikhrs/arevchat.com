@@ -6,9 +6,9 @@
 <meta name="description" data-msg="0" content="ArevChat — private chats, files and calls. Coming January 1, 2027.">
 <meta name="theme-color" content="#000000">
 <title>ArevChat</title>
-<link rel="stylesheet" href="assets/site.css?v=ai1">
+<link rel="stylesheet" href="assets/site.css?v=ai2">
 <script src="assets/menu.js" defer></script>
-<script src="assets/scene.js?v=ai1" defer></script>
+<script src="assets/scene.js?v=ai2" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/arev.svg">
 <link rel="stylesheet" href="assets/copy-control.css">
 <script src="assets/copy-control.js"></script>
@@ -46,6 +46,7 @@
   <li class="download"><i class="android" aria-hidden="true"></i><span>Android <small>APK</small></span><strong><!--msg:15-->Coming soon</strong></li>
   <li class="download"><i class="windows" aria-hidden="true"></i><span>Windows</span><strong><!--msg:16-->Coming soon</strong></li>
 </ul>
+<div class="product-switch" role="group" aria-label="Messenger / AI"><button type="button" data-product="messenger" aria-pressed="true" aria-controls="messenger-content"><!--msg:120-->Messenger</button><button type="button" data-product="ai" aria-pressed="false" aria-controls="ai"><!--msg:114-->AI</button></div>
 <p class="launch-date"><!--msg:17-->Presentation <time datetime="2027-01-01"><!--msg:18-->January 1, 2027</time></p>
 </div>
 <figure class="sculpture" data-msg="19" aria-label="3D loop in ArevChat colors">
@@ -54,21 +55,30 @@
 </figure>
 </div>
 </section>
-<section class="ai-presentation" id="ai" aria-labelledby="ai-title">
+<section hidden class="ai-presentation" id="ai" aria-labelledby="ai-title">
 <div class="wrap showcase">
 <div>
 <p class="ai-kicker">ArevChat AI · JQR</p>
 <h2 id="ai-title"><!--msg:115-->Intelligence for everyday life</h2>
 <p class="ai-copy"><!--msg:116-->Meet ArevChat AI, powered by the JQR family of models. Turn a question into an idea, explore a difficult topic or find a new way to solve a problem.</p>
 <p class="ai-copy"><!--msg:117-->From writing and learning to mathematics and programming, ArevChat AI is designed to help you move from curiosity to creation.</p>
-<a class="ai-link" href="https://ai.arevchat.com/"><!--msg:118-->Explore ArevChat AI<span aria-hidden="true">↗</span></a>
+
 </div>
 <figure class="sculpture" data-shape="ai" data-msg="119" aria-label="Animated 3D intelligence sphere">
 <div class="sculpture-fallback" aria-hidden="true"></div>
 <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
 </figure>
 </div>
+<div class="wrap editorial ai-details">
+<div class="section-title"><h2><!--msg:121-->Your ideas, your assistant</h2><p><!--msg:122-->Ask questions, explore ideas, write and learn with JQR.</p></div>
+<ul class="feature-list">
+<li><div><h3><!--msg:123-->Specialized models</h3><p><!--msg:124-->The JQR family includes JQR 1.2, JQR 1.5 and JQR 1.8. Arev Math and Arev Code are designed for mathematics and programming.</p></div></li>
+<li><div><h3><!--msg:125-->Natural conversations</h3><p><!--msg:126-->Our vision includes voice conversations, working with images and files, and finding information on the web.</p></div></li>
+<li><div><h3><!--msg:127-->Built for different tasks</h3><p><!--msg:128-->From quick everyday questions to more complex reasoning, choose the approach that suits your task. Features and models are being developed.</p></div></li>
+</ul>
+</div>
 </section>
+<div id="messenger-content">
 <section class="wrap editorial" id="features" aria-labelledby="features-title">
 <div class="section-title"><h2 id="features-title"><!--msg:20-->ArevChat features</h2></div>
 <ul class="feature-list">
@@ -161,6 +171,7 @@
 <details><summary><!--msg:83-->Where can I read the sign-up terms?</summary><p><!--msg:84-->Read our <a href="terms/"><!--msg:85-->Terms of Service</a><!--msg:86--> and see how we handle data in our <a href="privacy/"><!--msg:87-->Privacy Policy</a>.</p></details>
 </div>
 </div></section>
+</div>
 <section class="wrap editorial" id="documents" aria-labelledby="documents-title">
 <div class="section-title"><h2 id="documents-title"><!--msg:88-->Documents</h2><p><!--msg:89-->All documents are in English.</p></div>
 <ul class="docs">
@@ -190,5 +201,26 @@
 <p class="footer-end">© ArevChat</p>
 </div>
 </footer>
-<script src="assets/language.js?v=ai1"></script></body>
+<script src="assets/language.js?v=ai2"></script><script>
+(() => {
+ const buttons = [...document.querySelectorAll('[data-product]')];
+ const ai = document.getElementById('ai');
+ const messenger = document.getElementById('messenger-content');
+ function select(product) {
+   const isAI = product === 'ai';
+   ai.hidden = !isAI;
+   messenger.hidden = isAI;
+   buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.product === product)));
+ }
+ buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.product)));
+ function syncHash() {
+   if (location.hash === '#ai') select('ai');
+   else if (['#features','#faq','#calls'].includes(location.hash)) select('messenger');
+ }
+ document.querySelectorAll('a[href="#ai"],a[href="#features"],a[href="#faq"],a[href="#calls"]').forEach(a => a.addEventListener('click', () => select(a.hash === '#ai' ? 'ai' : 'messenger')));
+ window.addEventListener('hashchange', syncHash);
+ syncHash();
+ if(location.hash === '#ai') requestAnimationFrame(() => ai.scrollIntoView());
+})();
+</script></body>
 </html>
