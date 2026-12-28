@@ -175,6 +175,23 @@ function mountSculpture(gl, sculpture, surface) {
 
 function makeSculpture(shape) {
   const tau = 2 * Math.PI;
+  if (shape === 'ai') {
+    const mesh = [];
+    const rows = 48, cols = 96;
+    function point(i,j) {
+      const p = Math.PI*i/rows, t = tau*j/cols;
+      const n = [Math.sin(p)*Math.cos(t), Math.cos(p), Math.sin(p)*Math.sin(t)];
+      const wave = Math.sin(7*t+3*p)*Math.sin(p)**2;
+      const radius = 1.28 + .11*wave + .07*Math.cos(9*p-2*t)*Math.sin(p)**2;
+      const mix = .5+.5*Math.sin(3*t+5*p);
+      return [...n.map(v=>v*radius), ...n, .12+.65*mix, .16+.42*(1-mix), 1];
+    }
+    for(let i=0;i<rows;i++) for(let j=0;j<cols;j++) {
+      const a=point(i,j), b=point(i+1,j), c=point(i+1,j+1), d=point(i,j+1);
+      mesh.push(...a,...b,...c,...a,...c,...d);
+    }
+    return new Float32Array(mesh);
+  }
   const vertices = [];
   const steps = 192;
   const sides = 32;
